@@ -1,54 +1,30 @@
 # QuantumShield Labs
 
-## Privacy for the message. And its journey.
+**What can the network learn from an encrypted conversation?** QuantumShield Chat is a research project that aims to minimize what an adversary can learn about who communicates with whom, when and how often. We’re developing hybrid post-quantum encryption for message content and investigating **Katzenpost/Pigeonhole (KP)** for delivery. The Katzenpost mixnet mixes traffic to make timing harder to correlate. Pigeonhole lets a sender leave an encrypted message for the recipient to retrieve through the mixnet.
 
-We’re building **QuantumShield Chat**: hybrid post-quantum messaging, a locally controlled vault and **planned Katzenpost (KP) transport** in one understandable experience.
+[Explore the app preview](https://quantumshieldlabs.org/preview/) · [Read the project status](https://quantumshieldlabs.org/progress/) · [Examine the protocol evidence](https://github.com/QuantumShieldLabs/qsl-protocol/blob/main/docs/public/INDEX.md)
 
-[Explore the app preview](https://quantumshieldlabs.org/preview) · [Read the November update](https://github.com/QuantumShieldLabs/qsl-protocol/blob/main/docs/public/PROJECT_STATUS_2026-11.md) · [Examine the research](https://github.com/QuantumShieldLabs/qsl-protocol/blob/main/docs/public/INDEX.md)
+[![QuantumShield Chat interface study showing synthetic contacts, a conversation and delivery marks.](images/qsl-chat-preview-v6.jpg)](https://quantumshieldlabs.org/preview/)
 
-[![QuantumShield Chat v6 interface mockup: synthetic contacts, conversation and delivery marks.](images/qsl-chat-preview-v6.jpg)](https://quantumshieldlabs.org/preview)
+*Interface study v6, using synthetic data. The delivery marks and network connection are simulated. The public desktop prototype supports local vault, invitation and contact workflows. Desktop message exchange is still in development.*
 
-*Interface preview v6. Sample data only. Messaging, identity verification and the KP connection are simulated; this image is not a working release.*
+## What does a delivery mark reveal?
 
-**Research stage. Not independently audited or production-ready. The public desktop prototype does not yet send or receive messages. Do not use QSL for safety-critical communications.**
+A contact’s laptop can be asleep when the network stores a message. A later authenticated receipt can tell the sender that the device processed it. A person might open the conversation hours later. Our [delivery-receipt research note](https://quantumshieldlabs.org/technology/delivery-receipts/) follows that distinction through the proposed design and explains what we plan to measure.
 
-## Why QSL + KP?
+## Where the research stands
 
-Message content and communication patterns are different privacy problems. Our intended composition keeps QSL’s end-to-end encryption inside Katzenpost’s encrypted mix-network transport.
+The November 27 maintainer update describes focused Linux tests in which a separate process recovered a completed first identity save or recognized an unfinished one after the original process stopped. Full vault qualification, desktop message exchange and the two-client experiment over KP remain ahead. The integrated system’s privacy properties still need evaluation and independent security review. [Development update](https://quantumshieldlabs.org/progress/#november-update) · [Published source and evidence](https://quantumshieldlabs.org/resources/)
 
-- **Protect the message:** QSL’s Suite-2 is a research-stage Triple-Ratchet-style hybrid messaging design, combining classical and post-quantum key material.
-- **Handle state carefully:** explicit persistence, retry and refusal rules aim to keep crashes, tampering and recovery from becoming silent failures.
-- **Reduce the trail:** KP’s mixing, delays and cover traffic address traffic-pattern exposure. We still need to validate the real composition, measure its costs and state its limits.
+## Explore and contribute
 
-KP is our intended transport direction and lead integration candidate. It is an independent project; this is not an announcement of a partnership, endorsement or completed integration. QSL does not currently establish anonymity or resistance to global traffic analysis. Read [Katzenpost’s documentation](https://katzenpost.network/docs/) and QSL’s [claim boundary](https://github.com/QuantumShieldLabs/qsl-protocol/blob/main/docs/public/SUITE2_TRIPLE_RATCHET_CLAIM_BOUNDARY.md).
-
-## Where we are · November 2026
-
-| Area | Current position |
+| If you want to… | Start here |
 |---|---|
-| Encrypted local state | Focused development checks covered encrypted private storage, send-and-reopen behavior, tamper refusal and sensitive-output redaction. |
-| Guarded deletion | Core-path checks covered exact confirmation, a waiting period, cancellation and removal of the intended unreadable-vault file. |
-| Complete vault | Composition, full validation, platform coverage and required review remain open. |
-| Real QSL/KP exchange | Next integration proof after the vault and necessary application prerequisites. |
-| Desktop experience | Public prototype and a separate v6 interface preview; ordinary desktop messaging remains unfinished. |
+| Review the protocol | Compare the expected results in a [published hybrid message-key vector](https://github.com/QuantumShieldLabs/qsl-protocol/blob/main/inputs/suite2/vectors/qshield_suite2_mk_hybrid_vectors_v1.json) with its cited specification sections. |
+| Review the desktop experience | Open the [QSL Desktop prototype](https://github.com/QuantumShieldLabs/qsl-desktop) or [discuss the interface study](https://github.com/QuantumShieldLabs/qsl-desktop/discussions). Tell us which delivery mark you found ambiguous and what you expected it to mean. |
+| Understand the existing relay | Inspect the [mailbox and invitation service](https://github.com/QuantumShieldLabs/qsl-server) and what its operator can observe. |
+| Review file storage | Follow the [encrypted-object service](https://github.com/QuantumShieldLabs/qsl-attachments) through upload, commit and recovery. This service has its own contract. |
 
-These are **maintainer-reported development results**, not a claim that every change is published on the default branches. The [dated update](https://github.com/QuantumShieldLabs/qsl-protocol/blob/main/docs/public/PROJECT_STATUS_2026-11.md) distinguishes current source, development progress and future work. Tests of a bounded path do not qualify the whole application.
+QSL is research-stage software. Independent audit and production qualification remain open. Use synthetic data for development. Do not use QSL for safety-critical communications. Security-sensitive findings belong in the affected repository’s private reporting process. [Security policy](https://github.com/QuantumShieldLabs/.github/blob/main/SECURITY.md) · [Project claim boundaries](https://github.com/QuantumShieldLabs/qsl-protocol/blob/main/docs/public/SUITE2_TRIPLE_RATCHET_CLAIM_BOUNDARY.md)
 
-## Explore the project
-
-| Repository | Start here if you want to… |
-|---|---|
-| [qsl-protocol](https://github.com/QuantumShieldLabs/qsl-protocol) | Read the specifications, inspect vectors and review the client core. |
-| [qsl-desktop](https://github.com/QuantumShieldLabs/qsl-desktop) | Explore the Tauri prototype, current feature limits and intended interface. |
-| [qsl-server](https://github.com/QuantumShieldLabs/qsl-server) | Understand the existing relay’s mailbox, invitation and operational boundaries. |
-| [qsl-attachments](https://github.com/QuantumShieldLabs/qsl-attachments) | Inspect the separate encrypted-object service and its storage contract. |
-
-## Help make the evidence stronger
-
-We welcome cryptographic review, reproducible failures, missing negative cases, independent implementations and accessibility feedback on the preview. Start with the affected repository’s contribution guide and include the revision and scope of your observation.
-
-For a security-sensitive finding, follow its `SECURITY.md` and use private reporting. Keep exploit details and personal data out of public issues.
-
-The [design vocabulary](https://github.com/QuantumShieldLabs/qsl-protocol/blob/main/docs/public/QSL_VOCABULARY.md) explains Contact Capsule, Key Continuity, Commit Path and Quiet Transit. These labels describe research; they do not establish security guarantees.
-
-Each repository’s license controls its source. The four code repositories identify their license as `AGPL-3.0-only`.
+The four code repositories identify their license as `AGPL-3.0-only`. Each repository’s license governs its source.
