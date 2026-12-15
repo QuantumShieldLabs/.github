@@ -4,9 +4,9 @@
 
 [Explore the app preview](https://quantumshieldlabs.org/preview/) · [Read the project status](https://quantumshieldlabs.org/progress/) · [Examine the protocol evidence](https://github.com/QuantumShieldLabs/qsl-protocol/blob/main/docs/public/INDEX.md)
 
-[![QuantumShield Chat interface study showing synthetic contacts, a conversation and delivery marks.](images/qsl-chat-preview-v6.jpg)](https://quantumshieldlabs.org/preview/)
+[![QuantumShield Chat v7 with a sample conversation and simulated delivery marks.](https://quantumshieldlabs.org/images/desktop-v7/msg-01-conversation.webp)](https://quantumshieldlabs.org/preview/msg-01/)
 
-*Interface study v6, using synthetic data. The delivery marks and network connection are simulated. The public desktop prototype supports local vault, invitation and contact workflows. Desktop message exchange is still in development.*
+*Approved v7 design preview. The conversation, delivery marks and network connection are simulated. The layout and steps will change as we integrate features. The public prototype supports local vault, invitation and contact workflows. Desktop messaging is still in development.*
 
 ## What does a delivery mark reveal?
 
@@ -14,7 +14,7 @@ A contact’s laptop can be asleep when the network stores a message. A later au
 
 ## Where the research stands
 
-The November 27 maintainer update describes focused Linux tests in which a separate process recovered a completed first identity save or recognized an unfinished one after the original process stopped. Full vault qualification, desktop message exchange and the two-client experiment over KP remain ahead. The integrated system’s privacy properties still need evaluation and independent security review. [Development update](https://quantumshieldlabs.org/progress/#november-update) · [Published source and evidence](https://quantumshieldlabs.org/resources/)
+We’re testing whether the same vault can reopen after an interruption and whether a user can finish their first identity backup after restarting the app. The [technical roadmap](https://quantumshieldlabs.org/progress/roadmap/) distinguishes focused development checks from completed milestones. Full vault qualification, an exchange of confirmed messages in both directions over KP and an independent security audit remain ahead. [Project status](https://quantumshieldlabs.org/progress/) · [Source and evidence](https://quantumshieldlabs.org/resources/)
 
 ## Explore and contribute
 
