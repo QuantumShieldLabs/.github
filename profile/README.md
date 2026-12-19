@@ -21,7 +21,7 @@ We’re testing whether the same vault can reopen after an interruption and whet
 | If you want to… | Start here |
 |---|---|
 | Review the protocol | Compare the expected results in a [published hybrid message-key vector](https://github.com/QuantumShieldLabs/qsl-protocol/blob/main/inputs/suite2/vectors/qshield_suite2_mk_hybrid_vectors_v1.json) with its cited specification sections. |
-| Review the desktop experience | Open the [QSL Desktop prototype](https://github.com/QuantumShieldLabs/qsl-desktop) or [discuss the interface study](https://github.com/QuantumShieldLabs/qsl-desktop/discussions). Tell us which delivery mark you found ambiguous and what you expected it to mean. |
+| Review the desktop experience | Open the [QSL Desktop prototype](https://github.com/QuantumShieldLabs/qsl-desktop) or [review the delivery marks on screen MSG-02](https://github.com/orgs/QuantumShieldLabs/discussions/60#user-content-msg-02). Which mark was unclear, and what did you expect it to mean? |
 | Understand the existing relay | Inspect the [mailbox and invitation service](https://github.com/QuantumShieldLabs/qsl-server) and what its operator can observe. |
 | Review file storage | Follow the [encrypted-object service](https://github.com/QuantumShieldLabs/qsl-attachments) through upload, commit and recovery. This service has its own contract. |
 
